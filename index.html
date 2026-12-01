@@ -328,7 +328,7 @@
   <div class="header-top">
     <h1>
       <span>Guia Rápido de Alérgenos</span>
-      <span class="count-badge" id="resultCount">63 itens</span>
+      <span class="count-badge" id="resultCount">67 itens</span>
     </h1>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Buscar prato ou molho (ex: Wings, Caesar, Ranch)..." autocomplete="off" />
@@ -339,8 +339,8 @@
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" data-cat="todos">Todos (63)</button>
-    <button class="tab-btn" data-cat="prato">Pratos (41)</button>
+    <button class="tab-btn active" data-cat="todos">Todos (67)</button>
+    <button class="tab-btn" data-cat="prato">Pratos (45)</button>
     <button class="tab-btn" data-cat="molho">Molhos (22)</button>
   </div>
 
@@ -366,70 +366,713 @@
 
 <script>
   const MENU_DATA = [
-    { name: "Legendary Nachos", category: "prato", allergens: ["Mix de Pimentas", "Soja", "Alho", "Lactose", "Pimenta Jalapeño", "Páprica"] },
-    { name: "One Night in Bangkok Spicy Shrimp", category: "prato", allergens: ["Ovo", "Mix de Pimentas", "Glúten"] },
-    { name: "Wings Stardust Dry Rub", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
-    { name: "Wings BBQ Sauce", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
-    { name: "Wings Sweet & Tangy Sauce", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
-    { name: "Wings Classic Buffalo", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
-    { name: "Wings Gochujang (Korean)", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho", "Pasta de Pimenta Coreana", "Soja"] },
-    { name: "Tupelo Dippers", category: "prato", allergens: ["Glúten", "Mix de Pimentas", "Lactose", "Ovo"] },
-    { name: "Margherita Flatbread", category: "prato", allergens: ["Alho", "Mix de Pimentas", "Soja", "Glúten"] },
-    { name: "Pepperoni Flatbread", category: "prato", allergens: ["Alho", "Pimenta"] },
-    { name: "Baby Back Ribs", category: "prato", allergens: ["Mix de Pimentas", "Páprica", "Alho", "Ovo"] },
-    { name: "Cowboy Ribeye", category: "prato", allergens: ["Pimenta Branca", "Lactose", "Páprica"] },
-    { name: "New York Strip Steak", category: "prato", allergens: ["Lactose", "Páprica", "Pimenta Branca"] },
-    { name: "Famous Fajitas", category: "prato", allergens: ["Lactose", "Mix de Pimentas", "Alho", "Soja", "Pimenta Jalapeño"] },
-    { name: "Twisted Mac Chicken & Cheese", category: "prato", allergens: ["Alho", "Pimentão Vermelho", "Lactose", "Mix de Pimentas"] },
-    { name: "Grilled Salmon", category: "prato", allergens: ["Mix de Pimentas", "Lactose"] },
-    { name: "Tupelo Chicken Tenders", category: "prato", allergens: ["Glúten", "Mix de Pimentas", "Lactose", "Ovo"] },
-    { name: "Original Legendary Burger", category: "prato", allergens: ["Ovo", "Lactose", "Mix de Pimentas", "Glúten"] },
-    { name: "BBQ Bacon Cheeseburger", category: "prato", allergens: ["Páprica", "Alho", "Mix de Pimentas", "Lactose", "Ovo", "Glúten"] },
-    { name: "Legendary Smashed", category: "prato", allergens: ["Ovo", "Páprica", "Mix de Pimentas", "Alho", "Lactose", "Glúten"] },
-    { name: "The Classic Smashed", category: "prato", allergens: ["Ovo", "Páprica", "Mix de Pimentas", "Alho", "Lactose", "Glúten"] },
-    { name: "Spicy Diablo Burger", category: "prato", allergens: ["Ovo", "Lactose", "Mix de Pimentas", "Glúten"] },
-    { name: "Grilled Salmon Caesar Salad", category: "prato", allergens: ["Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas", "Glúten"] },
-    { name: "Grilled Chicken Caesar Salad", category: "prato", allergens: ["Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas", "Páprica", "Glúten"] },
-    { name: "Grilled Steak Caesar Salad", category: "prato", allergens: ["Soja", "Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas", "Páprica", "Glúten"] },
-    { name: "Steak Cobb Salad", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Glúten"] },
-    { name: "Chicken Cobb Salad", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Glúten", "Páprica"] },
-    { name: "Salmon Cobb Salad", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Glúten"] },
-    { name: "Asian Noodle Bowl Salmon", category: "prato", allergens: ["Alho", "Gengibre", "Soja", "Mix de Pimentas", "Glúten"] },
-    { name: "Asian Noodle Bowl Chicken", category: "prato", allergens: ["Alho", "Gengibre", "Soja", "Mix de Pimentas", "Páprica", "Lactose", "Glúten"] },
-    { name: "Asian Noodle Bowl Steak", category: "prato", allergens: ["Alho", "Gengibre", "Soja", "Mix de Pimentas", "Glúten"] },
-    { name: "Southwestern Chicken Bowl", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Pimenta Jalapeño", "Páprica", "Soja"] },
-    { name: "Southwestern Steak Bowl", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Pimenta Jalapeño", "Páprica", "Soja"] },
-    { name: "Southwestern Salmon Bowl", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Pimenta Jalapeño", "Páprica", "Soja"] },
-    { name: "Messi Chicken Sandwich", category: "prato", allergens: ["Alho", "Mix de Pimentas", "Ovo", "Glúten", "Lactose"] },
-    { name: "Grilled Chicken Sandwich", category: "prato", allergens: ["Ovo", "Mix de Pimentas", "Alho", "Glúten", "Lactose"] },
-    { name: "BBQ Pulled Pork Sandwich", category: "prato", allergens: ["Ovo", "Lactose", "Glúten", "Páprica", "Alho", "Mix de Pimentas"] },
-    { name: "Side House Salad", category: "prato", allergens: ["Glúten", "Mix de Pimentas", "Pimentão Vermelho"] },
-    { name: "Side Caesar Salad", category: "prato", allergens: ["Glúten", "Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas"] },
-    { name: "Side Twisted Mac & Cheese", category: "prato", allergens: ["Mix de Pimentas", "Pimentão Vermelho", "Lactose", "Alho"] },
-    { name: "Side Mashed Potatoes", category: "prato", allergens: ["Mix de Pimentas", "Lactose"] },
-
-    { name: "Blue Cheese Dressing", category: "molho", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
-    { name: "Cilantro Pesto", category: "molho", allergens: ["Mix de Pimentas", "Alho", "Soja"] },
-    { name: "Cilantro Lime Crema", category: "molho", allergens: ["Mix de Pimentas", "Alho", "Soja", "Lactose"] },
-    { name: "Ranch", category: "molho", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas"] },
-    { name: "Honey Mustard", category: "molho", allergens: ["Ovo", "Pimenta Caiena", "Alho"] },
-    { name: "Sesame Soy Dressing", category: "molho", allergens: ["Alho", "Gengibre", "Soja", "Sweet Chili"] },
-    { name: "Herb Aioli", category: "molho", allergens: ["Alho", "Mix de Pimentas"] },
-    { name: "Spicy Mayo", category: "molho", allergens: ["Ovo", "Mix de Pimentas"] },
-    { name: "Spicy Mustard Glaze", category: "molho", allergens: ["Mix de Pimentas"] },
-    { name: "Orange Chili Aioli", category: "molho", allergens: ["Ovo", "Mix de Pimentas"] },
-    { name: "Gochujang", category: "molho", allergens: ["Pasta de Pimenta Coreana", "Soja", "Alho", "Glúten"] },
-    { name: "Classic Wing Sauce", category: "molho", allergens: ["Mix de Pimentas", "Lactose", "Alho"] },
-    { name: "Sweet & Tangy Sauce", category: "molho", allergens: ["Mix de Pimentas", "Lactose"] },
-    { name: "Legendary Sauce", category: "molho", allergens: ["Ovo", "Páprica", "Mix de Pimentas", "Alho"] },
-    { name: "Creamy Caesar Dressing", category: "molho", allergens: ["Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas"] },
-    { name: "Queso Cheese Sauce", category: "molho", allergens: ["Lactose", "Alho", "Mix de Pimentas"] },
-    { name: "BBQ Sauce", category: "molho", allergens: ["Páprica", "Alho", "Mix de Pimentas"] },
-    { name: "Guacamole", category: "molho", allergens: ["Pimenta Jalapeño"] },
-    { name: "Stardust Dry Rub", category: "molho", allergens: ["Mix de Pimentas"] },
-    { name: "Red Pepper Aioli (Messi 2.0)", category: "molho", allergens: ["Mix de Pimentas", "Pimentão Vermelho", "Ovo", "Soja", "Alho"] },
-    { name: "Coleslaw", category: "molho", allergens: ["Ovo", "Mix de Pimentas"] },
-    { name: "Manteiga de Ervas", category: "molho", allergens: ["Lactose", "Páprica"] }
+    {
+        "name": "Legendary Nachos",
+        "allergens": [
+            "Mix de Pimentas",
+            "Soja",
+            "Alho",
+            "Lactose",
+            "Pimenta Jalapeño",
+            "Páprica"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "One Night in Bangkok Spicy Shrimp",
+        "allergens": [
+            "Ovo",
+            "Mix de Pimentas",
+            "Glúten",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Wings Stardust Dry Rub",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Wings BBQ Sauce",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Wings Sweet & Tangy Sauce",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Wings Classic Buffalo",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Wings Gochujang (Korean)",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho",
+            "Pasta de Pimenta Coreana",
+            "Soja",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Tupelo Dippers",
+        "allergens": [
+            "Glúten",
+            "Mix de Pimentas",
+            "Lactose",
+            "Ovo",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Margherita Flatbread",
+        "allergens": [
+            "Alho",
+            "Mix de Pimentas",
+            "Soja",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Pepperoni Flatbread",
+        "allergens": [
+            "Alho",
+            "Mix de Pimentas",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Baby Back Ribs",
+        "allergens": [
+            "Mix de Pimentas",
+            "Páprica",
+            "Alho",
+            "Ovo"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Cowboy Ribeye",
+        "allergens": [
+            "Pimenta Branca",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "New York Strip Steak",
+        "allergens": [
+            "Lactose",
+            "Páprica",
+            "Pimenta Branca",
+            "Mix de Pimentas"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Famous Fajitas",
+        "allergens": [
+            "Lactose",
+            "Mix de Pimentas",
+            "Alho",
+            "Soja",
+            "Pimenta Jalapeño",
+            "Pimentão Vermelho",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Twisted Mac Chicken & Cheese",
+        "allergens": [
+            "Alho",
+            "Lactose",
+            "Mix de Pimentas",
+            "Pimentão Vermelho",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Grilled Salmon",
+        "allergens": [
+            "Mix de Pimentas",
+            "Lactose"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Tupelo Chicken Tenders",
+        "allergens": [
+            "Glúten",
+            "Mix de Pimentas",
+            "Lactose",
+            "Ovo",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Original Legendary Burger",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "BBQ Bacon Cheeseburger",
+        "allergens": [
+            "Páprica",
+            "Alho",
+            "Mix de Pimentas",
+            "Lactose",
+            "Ovo",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Legendary Smashed",
+        "allergens": [
+            "Ovo",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho",
+            "Lactose",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "The Classic Smashed",
+        "allergens": [
+            "Ovo",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho",
+            "Lactose",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Spicy Diablo Burger",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "LTO New Messi Legendary Burger",
+        "allergens": [
+            "Mix de Pimentas",
+            "Pimentão Vermelho",
+            "Ovo",
+            "Soja",
+            "Alho",
+            "Glúten",
+            "Lactose"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Grilled Salmon Caesar Salad",
+        "allergens": [
+            "Peixe",
+            "Alho",
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Grilled Chicken Caesar Salad",
+        "allergens": [
+            "Peixe",
+            "Alho",
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas",
+            "Páprica",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Grilled Steak Caesar Salad",
+        "allergens": [
+            "Soja",
+            "Peixe",
+            "Alho",
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas",
+            "Páprica",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Steak Cobb Salad",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas",
+            "Glúten",
+            "Amido de Milho",
+            "Soja"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Chicken Cobb Salad",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas",
+            "Glúten",
+            "Páprica",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Salmon Cobb Salad",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas",
+            "Glúten",
+            "Peixe",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Asian Noodle Bowl Salmon",
+        "allergens": [
+            "Alho",
+            "Gengibre",
+            "Soja",
+            "Mix de Pimentas",
+            "Glúten",
+            "Peixe"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Asian Noodle Bowl Chicken",
+        "allergens": [
+            "Alho",
+            "Gengibre",
+            "Soja",
+            "Mix de Pimentas",
+            "Páprica",
+            "Lactose",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Asian Noodle Bowl Steak",
+        "allergens": [
+            "Alho",
+            "Gengibre",
+            "Soja",
+            "Mix de Pimentas",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Southwestern Chicken Bowl",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas",
+            "Pimenta Jalapeño",
+            "Páprica",
+            "Soja"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Southwestern Steak Bowl",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas",
+            "Pimenta Jalapeño",
+            "Páprica",
+            "Soja"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Southwestern Salmon Bowl",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas",
+            "Pimenta Jalapeño",
+            "Páprica",
+            "Soja",
+            "Peixe"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Messi Chicken Sandwich",
+        "allergens": [
+            "Alho",
+            "Mix de Pimentas",
+            "Ovo",
+            "Glúten",
+            "Lactose",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Grilled Chicken Sandwich",
+        "allergens": [
+            "Ovo",
+            "Mix de Pimentas",
+            "Alho",
+            "Glúten",
+            "Lactose"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "BBQ Pulled Pork Sandwich",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Glúten",
+            "Páprica",
+            "Alho",
+            "Mix de Pimentas",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Side House Salad",
+        "allergens": [
+            "Glúten",
+            "Mix de Pimentas",
+            "Pimentão Vermelho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Side Caesar Salad",
+        "allergens": [
+            "Glúten",
+            "Peixe",
+            "Alho",
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Side Twisted Mac & Cheese",
+        "allergens": [
+            "Mix de Pimentas",
+            "Lactose",
+            "Alho",
+            "Pimentão Vermelho",
+            "Glúten"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Side Mashed Potatoes",
+        "allergens": [
+            "Mix de Pimentas",
+            "Lactose"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Blue Cheese Dressing",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Cilantro Pesto",
+        "allergens": [
+            "Mix de Pimentas",
+            "Alho",
+            "Soja"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Cilantro Lime Crema",
+        "allergens": [
+            "Mix de Pimentas",
+            "Alho",
+            "Soja",
+            "Lactose"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Ranch",
+        "allergens": [
+            "Ovo",
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Honey Mustard",
+        "allergens": [
+            "Ovo",
+            "Pimenta Caiena",
+            "Alho"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Sesame Soy Dressing",
+        "allergens": [
+            "Alho",
+            "Gengibre",
+            "Soja",
+            "Sweet Chili"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Herb Aioli",
+        "allergens": [
+            "Alho",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Spicy Mayo",
+        "allergens": [
+            "Ovo",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Spicy Mustard Glaze",
+        "allergens": [
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Orange Chili Aioli",
+        "allergens": [
+            "Ovo",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Gochujang",
+        "allergens": [
+            "Pasta de Pimenta Coreana",
+            "Soja",
+            "Alho",
+            "Glúten"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Classic Wing Sauce",
+        "allergens": [
+            "Mix de Pimentas",
+            "Lactose",
+            "Alho"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Sweet & Tangy Sauce",
+        "allergens": [
+            "Mix de Pimentas",
+            "Lactose"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Legendary Sauce",
+        "allergens": [
+            "Ovo",
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Creamy Caesar Dressing",
+        "allergens": [
+            "Peixe",
+            "Alho",
+            "Ovo",
+            "Lactose",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Queso Cheese Sauce",
+        "allergens": [
+            "Lactose",
+            "Alho",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "BBQ Sauce",
+        "allergens": [
+            "Páprica",
+            "Alho",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Guacamole",
+        "allergens": [
+            "Pimenta Jalapeño"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Stardust Dry Rub",
+        "allergens": [
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Red Pepper Aioli (Messi 2.0)",
+        "allergens": [
+            "Mix de Pimentas",
+            "Pimentão Vermelho",
+            "Ovo",
+            "Soja",
+            "Alho"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Coleslaw",
+        "allergens": [
+            "Ovo",
+            "Mix de Pimentas"
+        ],
+        "category": "molho"
+    },
+    {
+        "name": "Manteiga de Ervas",
+        "allergens": [
+            "Lactose",
+            "Páprica"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Steak 170g",
+        "allergens": [
+            "Soja",
+            "Mix de Pimentas",
+            "Alho"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Chicken 170g",
+        "allergens": [
+            "Páprica",
+            "Mix de Pimentas",
+            "Alho",
+            "Lactose"
+        ],
+        "category": "prato"
+    },
+    {
+        "name": "Crispy Onion",
+        "allergens": [
+            "Mix de Pimentas",
+            "Glúten",
+            "Amido de Milho"
+        ],
+        "category": "prato"
+    }
   ];
 
   // Botões rápidos (Pimenta funciona como grupo inteligente para todas as pimentas)
@@ -443,7 +1086,8 @@
     { id: "Páprica", label: "Páprica", match: ["Páprica"] },
     { id: "Pimenta", label: "Pimenta (Todas)", match: ["Mix de Pimentas", "Pimenta", "Pimenta Branca", "Pimenta Caiena", "Pimenta Jalapeño", "Pasta de Pimenta Coreana", "Sweet Chili"] },
     { id: "Gengibre", label: "Gengibre", match: ["Gengibre"] },
-    { id: "Pimentão Vermelho", label: "Pimentão", match: ["Pimentão Vermelho"] }
+    { id: "Pimentão Vermelho", label: "Pimentão", match: ["Pimentão Vermelho"] },
+    { id: "Amido de Milho", label: "Amido de Milho", match: ["Amido de Milho"] }
   ];
 
   let state = {
@@ -508,27 +1152,22 @@
     clearSearch.style.display = q.length > 0 ? "flex" : "none";
 
     const filtered = MENU_DATA.filter(item => {
-      // Filtro de categoria
       if (state.category !== "todos" && item.category !== state.category) return false;
 
-      // Filtro de busca por texto (nome do prato ou alérgeno específico)
       if (q.length > 0) {
         const matchName = normalizeText(item.name).includes(q);
         const matchAllergen = item.allergens.some(al => normalizeText(al).includes(q));
         if (!matchName && !matchAllergen) return false;
       }
 
-      // Filtro pelos botões de alérgenos
       if (state.selectedFilters.length > 0) {
         if (state.mode === "contains") {
-          // Mostra itens que contêm TODOS os filtros marcados
           const hasAll = state.selectedFilters.every(fId => {
             const group = QUICK_FILTERS.find(x => x.id === fId);
             return item.allergens.some(al => group.match.includes(al));
           });
           if (!hasAll) return false;
         } else {
-          // Modo "Livre de": esconde itens que tenham QUALQUER um dos filtros marcados
           const hasAny = state.selectedFilters.some(fId => {
             const group = QUICK_FILTERS.find(x => x.id === fId);
             return item.allergens.some(al => group.match.includes(al));
@@ -570,7 +1209,6 @@
     `).join("");
   }
 
-  // Eventos
   searchInput.addEventListener("input", e => {
     state.search = e.target.value;
     renderCards();
@@ -616,7 +1254,6 @@
     renderCards();
   });
 
-  // Inicialização
   renderFilterButtons();
   renderCards();
 </script>
