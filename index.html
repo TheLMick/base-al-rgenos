@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Consulta de Alérgenos — Cardápio</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6672;
+      --border: #e4dfd7;
+      --primary: #c83e2b;
+      --primary-soft: #fdecea;
+      --safe: #1e7e4f;
+      --safe-soft: #e7f6ee;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: #1c1917;
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+
+    .header-top {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .count-badge {
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 38px 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: #e5e7eb;
+      border: none;
+      color: #374151;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    /* Abas Pratos / Molhos */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: #e8e3db;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Painel de Filtros */
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: #f1efeb;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .mode-btn.active-contains {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mode-btn.active-free {
+      background: var(--safe);
+      color: #fff;
+    }
+
+    .allergen-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .allergen-chip {
+      border: 1.5px solid var(--border);
+      background: #faf9f7;
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+      user-select: none;
+    }
+
+    .allergen-chip.selected-contains {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .allergen-chip.selected-free {
+      background: var(--safe-soft);
+      border-color: var(--safe);
+      color: var(--safe);
+    }
+
+    .active-status {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reset-filters {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Lista de Cartões */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .cat-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #f1efeb;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cat-tag.molho {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    /* Cores semânticas por alérgeno */
+    .t-gluten { background: #fee2e2; color: #991b1b; }
+    .t-lactose { background: #dbeafe; color: #1e40af; }
+    .t-ovo { background: #fef3c7; color: #92400e; }
+    .t-soja { background: #dcfce7; color: #166534; }
+    .t-peixe { background: #cffafe; color: #155e75; }
+    .t-alho { background: #f3e8ff; color: #6b21a8; }
+    .t-pimenta { background: #ffedd5; color: #9a3412; }
+    .t-paprica { background: #ffe4e6; color: #9f1239; }
+    .t-outro { background: #e5e7eb; color: #374151; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>
+      <span>Guia Rápido de Alérgenos</span>
+      <span class="count-badge" id="resultCount">63 itens</span>
+    </h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar prato ou molho (ex: Wings, Caesar, Ranch)..." autocomplete="off" />
+      <button class="clear-btn" id="clearSearch" title="Limpar busca">✕</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" data-cat="todos">Todos (63)</button>
+    <button class="tab-btn" data-cat="prato">Pratos (41)</button>
+    <button class="tab-btn" data-cat="molho">Molhos (22)</button>
+  </div>
+
+  <div class="filter-panel">
+    <div class="filter-header">
+      <span class="filter-title">Filtrar por Alérgeno</span>
+      <div class="mode-switch">
+        <button class="mode-btn active-contains" id="modeContains">Contém</button>
+        <button class="mode-btn" id="modeFree">Livre de (Seguro)</button>
+      </div>
+    </div>
+
+    <div class="allergen-grid" id="allergenButtons"></div>
+
+    <div class="active-status" id="statusRow" style="display: none;">
+      <span id="statusText"></span>
+      <button class="reset-filters" id="resetBtn">Limpar filtros</button>
+    </div>
+  </div>
+
+  <div class="cards-list" id="cardsList"></div>
+</div>
+
+<script>
+  const MENU_DATA = [
+    { name: "Legendary Nachos", category: "prato", allergens: ["Mix de Pimentas", "Soja", "Alho", "Lactose", "Pimenta Jalapeño", "Páprica"] },
+    { name: "One Night in Bangkok Spicy Shrimp", category: "prato", allergens: ["Ovo", "Mix de Pimentas", "Glúten"] },
+    { name: "Wings Stardust Dry Rub", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
+    { name: "Wings BBQ Sauce", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
+    { name: "Wings Sweet & Tangy Sauce", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
+    { name: "Wings Classic Buffalo", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
+    { name: "Wings Gochujang (Korean)", category: "prato", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho", "Pasta de Pimenta Coreana", "Soja"] },
+    { name: "Tupelo Dippers", category: "prato", allergens: ["Glúten", "Mix de Pimentas", "Lactose", "Ovo"] },
+    { name: "Margherita Flatbread", category: "prato", allergens: ["Alho", "Mix de Pimentas", "Soja", "Glúten"] },
+    { name: "Pepperoni Flatbread", category: "prato", allergens: ["Alho", "Pimenta"] },
+    { name: "Baby Back Ribs", category: "prato", allergens: ["Mix de Pimentas", "Páprica", "Alho", "Ovo"] },
+    { name: "Cowboy Ribeye", category: "prato", allergens: ["Pimenta Branca", "Lactose", "Páprica"] },
+    { name: "New York Strip Steak", category: "prato", allergens: ["Lactose", "Páprica", "Pimenta Branca"] },
+    { name: "Famous Fajitas", category: "prato", allergens: ["Lactose", "Mix de Pimentas", "Alho", "Soja", "Pimenta Jalapeño"] },
+    { name: "Twisted Mac Chicken & Cheese", category: "prato", allergens: ["Alho", "Pimentão Vermelho", "Lactose", "Mix de Pimentas"] },
+    { name: "Grilled Salmon", category: "prato", allergens: ["Mix de Pimentas", "Lactose"] },
+    { name: "Tupelo Chicken Tenders", category: "prato", allergens: ["Glúten", "Mix de Pimentas", "Lactose", "Ovo"] },
+    { name: "Original Legendary Burger", category: "prato", allergens: ["Ovo", "Lactose", "Mix de Pimentas", "Glúten"] },
+    { name: "BBQ Bacon Cheeseburger", category: "prato", allergens: ["Páprica", "Alho", "Mix de Pimentas", "Lactose", "Ovo", "Glúten"] },
+    { name: "Legendary Smashed", category: "prato", allergens: ["Ovo", "Páprica", "Mix de Pimentas", "Alho", "Lactose", "Glúten"] },
+    { name: "The Classic Smashed", category: "prato", allergens: ["Ovo", "Páprica", "Mix de Pimentas", "Alho", "Lactose", "Glúten"] },
+    { name: "Spicy Diablo Burger", category: "prato", allergens: ["Ovo", "Lactose", "Mix de Pimentas", "Glúten"] },
+    { name: "Grilled Salmon Caesar Salad", category: "prato", allergens: ["Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas", "Glúten"] },
+    { name: "Grilled Chicken Caesar Salad", category: "prato", allergens: ["Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas", "Páprica", "Glúten"] },
+    { name: "Grilled Steak Caesar Salad", category: "prato", allergens: ["Soja", "Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas", "Páprica", "Glúten"] },
+    { name: "Steak Cobb Salad", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Glúten"] },
+    { name: "Chicken Cobb Salad", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Glúten", "Páprica"] },
+    { name: "Salmon Cobb Salad", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Glúten"] },
+    { name: "Asian Noodle Bowl Salmon", category: "prato", allergens: ["Alho", "Gengibre", "Soja", "Mix de Pimentas", "Glúten"] },
+    { name: "Asian Noodle Bowl Chicken", category: "prato", allergens: ["Alho", "Gengibre", "Soja", "Mix de Pimentas", "Páprica", "Lactose", "Glúten"] },
+    { name: "Asian Noodle Bowl Steak", category: "prato", allergens: ["Alho", "Gengibre", "Soja", "Mix de Pimentas", "Glúten"] },
+    { name: "Southwestern Chicken Bowl", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Pimenta Jalapeño", "Páprica", "Soja"] },
+    { name: "Southwestern Steak Bowl", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Pimenta Jalapeño", "Páprica", "Soja"] },
+    { name: "Southwestern Salmon Bowl", category: "prato", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas", "Pimenta Jalapeño", "Páprica", "Soja"] },
+    { name: "Messi Chicken Sandwich", category: "prato", allergens: ["Alho", "Mix de Pimentas", "Ovo", "Glúten", "Lactose"] },
+    { name: "Grilled Chicken Sandwich", category: "prato", allergens: ["Ovo", "Mix de Pimentas", "Alho", "Glúten", "Lactose"] },
+    { name: "BBQ Pulled Pork Sandwich", category: "prato", allergens: ["Ovo", "Lactose", "Glúten", "Páprica", "Alho", "Mix de Pimentas"] },
+    { name: "Side House Salad", category: "prato", allergens: ["Glúten", "Mix de Pimentas", "Pimentão Vermelho"] },
+    { name: "Side Caesar Salad", category: "prato", allergens: ["Glúten", "Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas"] },
+    { name: "Side Twisted Mac & Cheese", category: "prato", allergens: ["Mix de Pimentas", "Pimentão Vermelho", "Lactose", "Alho"] },
+    { name: "Side Mashed Potatoes", category: "prato", allergens: ["Mix de Pimentas", "Lactose"] },
+
+    { name: "Blue Cheese Dressing", category: "molho", allergens: ["Ovo", "Lactose", "Páprica", "Mix de Pimentas", "Alho"] },
+    { name: "Cilantro Pesto", category: "molho", allergens: ["Mix de Pimentas", "Alho", "Soja"] },
+    { name: "Cilantro Lime Crema", category: "molho", allergens: ["Mix de Pimentas", "Alho", "Soja", "Lactose"] },
+    { name: "Ranch", category: "molho", allergens: ["Ovo", "Lactose", "Alho", "Mix de Pimentas"] },
+    { name: "Honey Mustard", category: "molho", allergens: ["Ovo", "Pimenta Caiena", "Alho"] },
+    { name: "Sesame Soy Dressing", category: "molho", allergens: ["Alho", "Gengibre", "Soja", "Sweet Chili"] },
+    { name: "Herb Aioli", category: "molho", allergens: ["Alho", "Mix de Pimentas"] },
+    { name: "Spicy Mayo", category: "molho", allergens: ["Ovo", "Mix de Pimentas"] },
+    { name: "Spicy Mustard Glaze", category: "molho", allergens: ["Mix de Pimentas"] },
+    { name: "Orange Chili Aioli", category: "molho", allergens: ["Ovo", "Mix de Pimentas"] },
+    { name: "Gochujang", category: "molho", allergens: ["Pasta de Pimenta Coreana", "Soja", "Alho", "Glúten"] },
+    { name: "Classic Wing Sauce", category: "molho", allergens: ["Mix de Pimentas", "Lactose", "Alho"] },
+    { name: "Sweet & Tangy Sauce", category: "molho", allergens: ["Mix de Pimentas", "Lactose"] },
+    { name: "Legendary Sauce", category: "molho", allergens: ["Ovo", "Páprica", "Mix de Pimentas", "Alho"] },
+    { name: "Creamy Caesar Dressing", category: "molho", allergens: ["Peixe", "Alho", "Ovo", "Lactose", "Mix de Pimentas"] },
+    { name: "Queso Cheese Sauce", category: "molho", allergens: ["Lactose", "Alho", "Mix de Pimentas"] },
+    { name: "BBQ Sauce", category: "molho", allergens: ["Páprica", "Alho", "Mix de Pimentas"] },
+    { name: "Guacamole", category: "molho", allergens: ["Pimenta Jalapeño"] },
+    { name: "Stardust Dry Rub", category: "molho", allergens: ["Mix de Pimentas"] },
+    { name: "Red Pepper Aioli (Messi 2.0)", category: "molho", allergens: ["Mix de Pimentas", "Pimentão Vermelho", "Ovo", "Soja", "Alho"] },
+    { name: "Coleslaw", category: "molho", allergens: ["Ovo", "Mix de Pimentas"] },
+    { name: "Manteiga de Ervas", category: "molho", allergens: ["Lactose", "Páprica"] }
+  ];
+
+  // Botões rápidos (Pimenta funciona como grupo inteligente para todas as pimentas)
+  const QUICK_FILTERS = [
+    { id: "Glúten", label: "Glúten", match: ["Glúten"] },
+    { id: "Lactose", label: "Lactose", match: ["Lactose"] },
+    { id: "Ovo", label: "Ovo", match: ["Ovo"] },
+    { id: "Soja", label: "Soja", match: ["Soja"] },
+    { id: "Peixe", label: "Peixe", match: ["Peixe"] },
+    { id: "Alho", label: "Alho", match: ["Alho"] },
+    { id: "Páprica", label: "Páprica", match: ["Páprica"] },
+    { id: "Pimenta", label: "Pimenta (Todas)", match: ["Mix de Pimentas", "Pimenta", "Pimenta Branca", "Pimenta Caiena", "Pimenta Jalapeño", "Pasta de Pimenta Coreana", "Sweet Chili"] },
+    { id: "Gengibre", label: "Gengibre", match: ["Gengibre"] },
+    { id: "Pimentão Vermelho", label: "Pimentão", match: ["Pimentão Vermelho"] }
+  ];
+
+  let state = {
+    search: "",
+    category: "todos",
+    mode: "contains", // 'contains' ou 'free'
+    selectedFilters: []
+  };
+
+  const searchInput = document.getElementById("searchInput");
+  const clearSearch = document.getElementById("clearSearch");
+  const allergenButtons = document.getElementById("allergenButtons");
+  const cardsList = document.getElementById("cardsList");
+  const resultCount = document.getElementById("resultCount");
+  const modeContains = document.getElementById("modeContains");
+  const modeFree = document.getElementById("modeFree");
+  const statusRow = document.getElementById("statusRow");
+  const statusText = document.getElementById("statusText");
+  const resetBtn = document.getElementById("resetBtn");
+
+  function normalizeText(str) {
+    return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function getTagClass(allergen) {
+    const a = allergen.toLowerCase();
+    if (a.includes("glúten")) return "t-gluten";
+    if (a.includes("lactose")) return "t-lactose";
+    if (a.includes("ovo")) return "t-ovo";
+    if (a.includes("soja")) return "t-soja";
+    if (a.includes("peixe")) return "t-peixe";
+    if (a.includes("alho")) return "t-alho";
+    if (a.includes("pimenta") || a.includes("chili")) return "t-pimenta";
+    if (a.includes("páprica") || a.includes("pimentão")) return "t-paprica";
+    return "t-outro";
+  }
+
+  function renderFilterButtons() {
+    allergenButtons.innerHTML = "";
+    QUICK_FILTERS.forEach(f => {
+      const btn = document.createElement("button");
+      btn.className = "allergen-chip";
+      btn.textContent = f.label;
+      if (state.selectedFilters.includes(f.id)) {
+        btn.classList.add(state.mode === "contains" ? "selected-contains" : "selected-free");
+      }
+      btn.onclick = () => {
+        if (state.selectedFilters.includes(f.id)) {
+          state.selectedFilters = state.selectedFilters.filter(id => id !== f.id);
+        } else {
+          state.selectedFilters.push(f.id);
+        }
+        renderFilterButtons();
+        renderCards();
+      };
+      allergenButtons.appendChild(btn);
+    });
+  }
+
+  function renderCards() {
+    const q = normalizeText(state.search.trim());
+    clearSearch.style.display = q.length > 0 ? "flex" : "none";
+
+    const filtered = MENU_DATA.filter(item => {
+      // Filtro de categoria
+      if (state.category !== "todos" && item.category !== state.category) return false;
+
+      // Filtro de busca por texto (nome do prato ou alérgeno específico)
+      if (q.length > 0) {
+        const matchName = normalizeText(item.name).includes(q);
+        const matchAllergen = item.allergens.some(al => normalizeText(al).includes(q));
+        if (!matchName && !matchAllergen) return false;
+      }
+
+      // Filtro pelos botões de alérgenos
+      if (state.selectedFilters.length > 0) {
+        if (state.mode === "contains") {
+          // Mostra itens que contêm TODOS os filtros marcados
+          const hasAll = state.selectedFilters.every(fId => {
+            const group = QUICK_FILTERS.find(x => x.id === fId);
+            return item.allergens.some(al => group.match.includes(al));
+          });
+          if (!hasAll) return false;
+        } else {
+          // Modo "Livre de": esconde itens que tenham QUALQUER um dos filtros marcados
+          const hasAny = state.selectedFilters.some(fId => {
+            const group = QUICK_FILTERS.find(x => x.id === fId);
+            return item.allergens.some(al => group.match.includes(al));
+          });
+          if (hasAny) return false;
+        }
+      }
+
+      return true;
+    });
+
+    resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "itens"}`;
+
+    if (state.selectedFilters.length > 0) {
+      statusRow.style.display = "flex";
+      const verb = state.mode === "contains" ? "Contendo:" : "Livre de:";
+      statusText.textContent = `${verb} ${state.selectedFilters.join(", ")}`;
+    } else {
+      statusRow.style.display = "none";
+    }
+
+    if (filtered.length === 0) {
+      cardsList.innerHTML = `<div class="empty-state">Nenhum prato ou molho encontrado com esses filtros.</div>`;
+      return;
+    }
+
+    cardsList.innerHTML = filtered.map(item => `
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">${item.name}</div>
+          <span class="cat-tag ${item.category === "molho" ? "molho" : ""}">
+            ${item.category === "molho" ? "Molho / Guarnição" : "Prato"}
+          </span>
+        </div>
+        <div class="tags-wrap">
+          ${item.allergens.map(al => `<span class="tag ${getTagClass(al)}">${al}</span>`).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Eventos
+  searchInput.addEventListener("input", e => {
+    state.search = e.target.value;
+    renderCards();
+  });
+
+  clearSearch.addEventListener("click", () => {
+    state.search = "";
+    searchInput.value = "";
+    renderCards();
+    searchInput.focus();
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.category = btn.dataset.cat;
+      renderCards();
+    });
+  });
+
+  modeContains.addEventListener("click", () => {
+    state.mode = "contains";
+    modeContains.className = "mode-btn active-contains";
+    modeFree.className = "mode-btn";
+    renderFilterButtons();
+    renderCards();
+  });
+
+  modeFree.addEventListener("click", () => {
+    state.mode = "free";
+    modeFree.className = "mode-btn active-free";
+    modeContains.className = "mode-btn";
+    renderFilterButtons();
+    renderCards();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    state.selectedFilters = [];
+    state.search = "";
+    searchInput.value = "";
+    renderFilterButtons();
+    renderCards();
+  });
+
+  // Inicialização
+  renderFilterButtons();
+  renderCards();
+</script>
+</body>
+</html>
